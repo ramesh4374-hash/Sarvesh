@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>சீட் வாடகை மேலாண்மை (Sheet Rental Pro)</title>
+    <!-- இங்கிருந்துதான் CSS கோப்பு இணைக்கப்படுகிறது -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>சீட் வாடகை நேரடி மேலாண்மை</h1>
+        <p>விபரங்கள் உங்கள் மொபைல்/கணினியிலேயே பாதுகாப்பாகச் சேமிக்கப்படும்</p>
+    </header>
+
+    <!-- 3 எளிய பக்க பட்டன்கள் -->
+    <div class="menu-bar">
+        <button id="btn1" class="menu-btn" onclick="showPage(1)">📝 புதிய பதிவு</button>
+        <button id="btn2" class="menu-btn" onclick="showPage(2)">📊 நேரடி வாடகை (Live)</button>
+        <button id="btn3" class="menu-btn" onclick="showPage(3)">📜 வரலாறு (History)</button>
+    </div>
+
+    <!-- PAGE 1: ENTRY FORM -->
+    <div id="page1" class="section-box" style="display: block;">
+        <h2>புதிய வாடிக்கையாளர் நுழைவு:</h2>
+        <form id="entryForm" onsubmit="saveData(event)">
+            <div class="input-row">
+                <label>வாடிக்கையாளர் பெயர் (Name):</label>
+                <input type="text" id="name" placeholder="பெயரை எழுதவும்" required>
+            </div>
+            
+            <div class="input-row">
+                <label>போன் எண் (Phone No):</label>
+                <input type="tel" id="phone" placeholder="தொலைபேசி எண்" required>
+            </div>
+
+            <div class="input-row">
+                <label>பொருள் எடுத்த தேதி (Start Date):</label>
+                <input type="date" id="startDate" required>
+            </div>
+
+            <div class="input-row">
+                <label>சீட்களின் எண்ணிக்கை (No of Sheets):</label>
+                <input type="number" id="sheets" min="1" placeholder="எண்ணிக்கை" required>
+            </div>
+
+            <div class="input-row">
+                <label>1 சீட்டின் 1 நாள் வாடகை (Rate):</label>
+                <input type="number" id="rate" min="0" placeholder="₹ தொகை" required>
+            </div>
+
+            <div class="input-row">
+                <label>முன்பணம் / அட்வான்ஸ் (Advance Amount):</label>
+                <input type="number" id="advance" min="0" value="0" placeholder="₹ தொகை இருந்தால்">
+            </div>
+
+            <button type="submit" class="submit-btn">சேமிக்க (Save Data)</button>
+        </form>
+    </div>
+
+    <!-- PAGE 2: LIVE RUNNING ACCOUNTS -->
+    <div id="page2" class="section-box">
+        <div class="dash-row">
+            <div class="dash-card">
+                <h3>வாடகையில் உள்ளவை</h3>
+                <p id="liveCountText">0</p>
+            </div>
+            <div class="dash-card" style="border-top: 4px solid #27ae60;">
+                <h3>இன்றைய நேரடி பாக்கி</h3>
+                <p id="liveTotalText" style="color: #27ae60;">₹ 0</p>
+            </div>
+        </div>
+
+        <h2>வாடகையில் உள்ளவர்கள் பட்டியல் (Live):</h2>
+        <div id="liveListContainer"></div>
+    </div>
+
+    <!-- PAGE 3: HISTORY ACCOUNTS -->
+    <div id="page3" class="section-box">
+        <h2>முடிக்கப்பட்ட பழைய கணக்குகள் (History):</h2>
+        <div id="historyListContainer"></div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button onclick="clearAll()" class="clear-all-btn">அனைத்து கணக்குகளையும் மொத்தமாக அழிக்க</button>
+        </div>
+    </div>
+</div>
+
+<!-- இங்கிருந்துதான் ஜாவாஸ்கிரிப்ட் கோப்பு இணைக்கப்படுகிறது -->
+<script src="script.js"></script>
+</body>
+</html>
+
